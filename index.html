@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karan Chandora — AI/ML Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500/30">
+  <div class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+
+    <!-- Hero / CTA -->
+    <header class="space-y-6 border-b border-slate-800 pb-10">
+      <div class="space-y-2">
+        <p class="text-sm font-mono text-indigo-400 uppercase tracking-wider">Bengaluru, India</p>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">Karan Chandora</h1>
+        <p class="text-xl text-slate-300 font-medium">AI/ML Engineer — LLM Systems, RAG &amp; Agentic AI</p>
+      </div>
+      <p class="text-slate-400 max-w-2xl leading-relaxed">
+        Building production LLM orchestration, self-checking hybrid RAG, multimodal GPU pipelines, and fine-tuning/serving systems in Python &amp; Go.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="resume.pdf" download class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">Download Resume (PDF)</a>
+        <a href="https://github.com/KaranChandora" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">GitHub</a>
+        <a href="https://linkedin.com/in/karan-chandora" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">LinkedIn</a>
+        <a href="mailto:karan45chandora@gmail.com" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">karan45chandora@gmail.com</a>
+      </div>
+    </header>
+
+    <!-- Featured Projects -->
+    <section class="space-y-8">
+      <h2 class="text-2xl font-bold text-white">Featured Projects</h2>
+
+      <!-- Project 1: RAG -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-semibold text-white">Self-Checking Hybrid RAG Engine</h3>
+          <a href="https://github.com/KaranChandora/RAG-Project" target="_blank" class="text-sm font-mono text-indigo-400 hover:underline">github.com/KaranChandora/RAG-Project →</a>
+        </div>
+        <p class="text-slate-300 text-sm">Eliminates RAG hallucinations by combining two-stage hybrid retrieval (Qdrant + BM25 + Cross-Encoder) with a stateful LangGraph critique-and-retry loop.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">100%</div><div class="text-xs text-slate-400">Citation Hit Rate</div></div>
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">79.8%</div><div class="text-xs text-slate-400">Mean Grounding Score</div></div>
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">100%</div><div class="text-xs text-slate-400">Adversarial Refusal</div></div>
+        </div>
+        <div class="rounded-xl bg-slate-950 p-4 overflow-x-auto">
+          <pre class="mermaid text-xs">
+flowchart LR
+  Q["FastAPI + SQLite Cache"] --> R["Hybrid Retrieve (Qdrant + BM25 + RRF + Reranker)"] --> A["Answer (Ollama)"] --> C{"Critique (Claim Grounding)"}
+  C -->|Pass| F["Finalize"]
+  C -->|Retry| W["Rewrite Query"] --> R
+  C -->|Fail| FB["Fallback: insufficient_evidence"]
+          </pre>
+        </div>
+      </article>
+
+      <!-- Project 2: MAO -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-semibold text-white">Enterprise Multi-Agent Orchestration (mao)</h3>
+          <a href="https://github.com/KaranChandora/mao" target="_blank" class="text-sm font-mono text-indigo-400 hover:underline">github.com/KaranChandora/mao →</a>
+        </div>
+        <p class="text-slate-300 text-sm">Coordinates supervisor-worker agents with DuckDB memory, MCP tools, HITL approval gates, and pre/post-execution prompt-injection &amp; PII guardrails.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">100%</div><div class="text-xs text-slate-400">Routing &amp; Tool Validity</div></div>
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">100%</div><div class="text-xs text-slate-400">Injection &amp; PII Block Rate</div></div>
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">75%</div><div class="text-xs text-slate-400">Trace Overhead Reduction</div></div>
+        </div>
+        <div class="rounded-xl bg-slate-950 p-4 overflow-x-auto">
+          <pre class="mermaid text-xs">
+flowchart LR
+  U["POST /teams/{id}/chat"] --> GI["Input Guardrail"] --> S["LangGraph Supervisor"]
+  S --> W["Worker Agents + MCP Tools"]
+  W --> HITL["HITL Gate (MAO_HITL_TOOLS)"] --> GO["Output Guardrail"]
+          </pre>
+        </div>
+      </article>
+
+      <!-- Project 3: Fine-Tuning -->
+      <article class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl font-semibold text-white">LLM Fine-Tuning &amp; Serving Pipeline</h3>
+          <a href="https://github.com/KaranChandora/llm-finetune-pipeline" target="_blank" class="text-sm font-mono text-indigo-400 hover:underline">github.com/KaranChandora/llm-finetune-pipeline →</a>
+        </div>
+        <p class="text-slate-300 text-sm">End-to-end LLaMA 3 (8B/70B) QLoRA fine-tuning, ROUGE/BLEU/perplexity evaluation, weight merging, and containerized vLLM streaming inference.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">24 GB</div><div class="text-xs text-slate-400">VRAM for LLaMA 3 8B</div></div>
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">4-bit NF4</div><div class="text-xs text-slate-400">Double Quantization + LoRA</div></div>
+          <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-3"><div class="text-lg font-bold text-emerald-400">vLLM</div><div class="text-xs text-slate-400">PagedAttention Serving</div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Work Experience Case Studies -->
+    <section class="space-y-8">
+      <h2 class="text-2xl font-bold text-white">Production Case Studies (Globussoft Technology)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
+          <h3 class="text-lg font-semibold text-white">24/7 Multimodal Ad Enrichment &amp; AI Search</h3>
+          <p class="text-sm text-slate-400">Self-hosted vLLM (<code class="text-indigo-300">Gemma 4 12B W4A16 QAT</code>) pipeline + distroless Go semantic-parsing service.</p>
+          <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside">
+            <li><strong>100k+ ads/day</strong> on 24GB GPUs at <strong>$0</strong> API cost</li>
+            <li><strong>~13×</strong> throughput over LM Studio; <strong>91.5%</strong> hard-case accuracy</li>
+            <li><strong>3–6s</strong> Go AI Search latency with 100% fallback availability</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-3">
+          <h3 class="text-lg font-semibold text-white">12-Stage Distributed GPU Film Pipeline</h3>
+          <p class="text-sm text-slate-400">Go worker pool (<code class="text-indigo-300">~60</code> persistent services) orchestrating Qwen3.8-27B, ComfyUI, Wan 2.2/LTX, and TTS.</p>
+          <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside">
+            <li><strong>24 fps</strong> frame-by-frame Vision-LLM QA (<code class="text-indigo-300">qwen3-vl-8b</code>)</li>
+            <li><strong>3-retry</strong> automated rewrite/redraw loop (zero manual edits)</li>
+            <li>MySQL lease/claim scheduling + content-keyed caching</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-slate-800 pt-8 text-center text-xs text-slate-500">
+      © 2026 Karan Chandora · Built with Tailwind CSS &amp; Mermaid.js
+    </footer>
+  </div>
+</body>
+</html>
