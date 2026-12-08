@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+    mermaid.initialize({ startOnLoad: true, theme: 'base', securityLevel: 'loose', flowchart: { curve: 'linear' } });
   </script>
   <style>
     .bg-grid {
@@ -73,11 +73,16 @@
         </div>
         <div class="rounded-xl bg-slate-950 border border-slate-800/80 p-4 overflow-x-auto">
           <pre class="mermaid text-xs">
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0d1520', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#1e293b', 'lineColor': '#38bdf8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#0a0f18', 'fontFamily': 'monospace'}}}%%
 flowchart LR
-  Q["FastAPI + SQLite Cache"] --> R["Hybrid Retrieve (Qdrant + BM25 + RRF + Reranker)"] --> A["Answer (Ollama)"] --> C{"Critique (Claim Grounding)"}
-  C -->|Pass| F["Finalize"]
-  C -->|Retry| W["Rewrite Query"] --> R
-  C -->|Fail| FB["Fallback: insufficient_evidence"]
+    A[FastAPI + SQLite Cache] --> B[Hybrid Retrieve<br/>Qdrant + BM25 + RRF]
+    B --> C[Cross-Encoder<br/>Top 20 → Top 6]
+    C --> D[Answer Generation]
+    D --> E{Critique<br/>Claim Grounding}
+    E -->|Pass| F[Finalize w/ Citations]
+    E -->|Retry| G[Rewrite Query]
+    G --> B
+    E -->|Fail| H[Fallback:<br/>insufficient_evidence]
           </pre>
         </div>
       </article>
@@ -99,10 +104,13 @@ flowchart LR
         </div>
         <div class="rounded-xl bg-slate-950 border border-slate-800/80 p-4 overflow-x-auto">
           <pre class="mermaid text-xs">
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0d1520', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#1e293b', 'lineColor': '#38bdf8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#0a0f18', 'fontFamily': 'monospace'}}}%%
 flowchart LR
-  U["POST /teams/{id}/chat"] --> GI["Input Guardrail"] --> S["LangGraph Supervisor"]
-  S --> W["Worker Agents + MCP Tools"]
-  W --> HITL["HITL Gate (MAO_HITL_TOOLS)"] --> GO["Output Guardrail"]
+    A[POST /teams/id/chat] --> B[Input Guardrail<br/>Injection &amp; PII]
+    B --> C[LangGraph Supervisor]
+    C --> D[Worker Agents<br/>+ MCP Tools]
+    D --> E{HITL Gate<br/>MAO_HITL_TOOLS}
+    E --> F[Output Guardrail]
           </pre>
         </div>
       </article>
@@ -121,6 +129,16 @@ flowchart LR
           <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3"><div class="text-lg font-bold font-mono text-indigo-400">24 GB</div><div class="text-xs text-slate-400">VRAM for LLaMA 3 8B</div></div>
           <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3"><div class="text-lg font-bold font-mono text-indigo-400">4-bit NF4</div><div class="text-xs text-slate-400">Double Quantization + LoRA</div></div>
           <div class="rounded-lg bg-slate-950/90 border border-slate-800 p-3"><div class="text-lg font-bold font-mono text-indigo-400">vLLM</div><div class="text-xs text-slate-400">PagedAttention Serving</div></div>
+        </div>
+        <div class="rounded-xl bg-slate-950 border border-slate-800/80 p-4 overflow-x-auto">
+          <pre class="mermaid text-xs">
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0d1520', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#1e293b', 'lineColor': '#38bdf8', 'secondaryColor': '#0f172a', 'tertiaryColor': '#0a0f18', 'fontFamily': 'monospace'}}}%%
+flowchart LR
+    A[Dataset / TRL SFTTrainer] --> B[4-bit NF4 + LoRA<br/>r=16, alpha=32]
+    B --> C[Eval: ROUGE / BLEU<br/>&amp; Perplexity]
+    C --> D[Weight Merge / GGUF]
+    D --> E[FastAPI + vLLM<br/>PagedAttention]
+          </pre>
         </div>
       </article>
     </section>
@@ -150,6 +168,16 @@ flowchart LR
             <li><strong>24 fps</strong> frame-by-frame Vision-LLM QA (<code class="text-cyan-300">qwen3-vl-8b</code>)</li>
             <li><strong>3-retry</strong> automated rewrite/redraw loop (zero manual edits)</li>
             <li>MySQL lease/claim scheduling + content-keyed caching</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 space-y-3 md:col-span-2">
+          <div class="text-xs font-mono text-indigo-400">FASTMCP + TOOL RAG + SSE STREAMING</div>
+          <h3 class="text-lg font-semibold text-white">Enterprise MCP Chatbot (~149 Tools)</h3>
+          <p class="text-sm text-slate-400">FastAPI + FastMCP orchestrator with <code class="text-indigo-300">gemini-embedding-001</code> Tool RAG, 10-iteration ReAct loop, and 5-min LRU response cache.</p>
+          <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside">
+            <li><strong>~1s TTFT</strong> on Gemini 2.5 Flash with SSE token streaming</li>
+            <li><strong>Top-20 Tool RAG</strong> + 25 always-include tools across 15 composites</li>
+            <li>Automatic Markdown/PDF export for large results (&gt;50 rows / &gt;8k chars)</li>
           </ul>
         </div>
       </div>
